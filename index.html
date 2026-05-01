@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Shop — Website Details Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f4ff;
+  --surface: #ffffff;
+  --border: #e2e8f7;
+  --accent: #4f6ef7;
+  --accent-light: #eef1ff;
+  --accent2: #25d366;
+  --accent2-light: #e8faf0;
+  --text: #1a2340;
+  --text-soft: #4a5578;
+  --muted: #8a95b4;
+  --placeholder: #b8c0d8;
+  --red: #f05252;
+  --red-light: #fff0f0;
+  --shadow-sm: 0 1px 3px rgba(79,110,247,0.07),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 16px rgba(79,110,247,0.10),0 2px 6px rgba(0,0,0,0.05);
+  --shadow-lg: 0 12px 40px rgba(79,110,247,0.15),0 4px 12px rgba(0,0,0,0.07);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,#c5cff5 1px,transparent 1px);background-size:28px 28px;opacity:.4;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;top:0;left:0;right:0;height:320px;background:linear-gradient(180deg,rgba(79,110,247,.08) 0%,transparent 100%);pointer-events:none;z-index:0}
+
+.wrapper{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:48px 20px 100px}
+
+/* HEADER */
+.header{text-align:center;margin-bottom:44px}
+.header-logo{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;background:linear-gradient(135deg,#4f6ef7,#7c8ef9);border-radius:18px;font-size:28px;margin-bottom:20px;box-shadow:0 8px 24px rgba(79,110,247,.3)}
+.header-badge{display:inline-flex;align-items:center;gap:6px;background:var(--accent-light);border:1px solid rgba(79,110,247,.2);border-radius:100px;padding:5px 14px;font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:16px}
+h1{font-size:clamp(26px,4.5vw,40px);font-weight:800;line-height:1.15;color:var(--text);margin-bottom:12px;letter-spacing:-.5px}
+h1 em{font-style:normal;background:linear-gradient(135deg,#4f6ef7 0%,#7c3aed 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.header-sub{color:var(--text-soft);font-size:15px;line-height:1.65;max-width:460px;margin:0 auto 28px}
+.progress-wrap{max-width:400px;margin:0 auto}
+.progress-meta{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:7px}
+.progress-meta span:last-child{color:var(--accent)}
+.progress-bar{background:#e2e8f7;border-radius:100px;height:6px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#4f6ef7,#7c3aed);border-radius:100px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+
+/* SECTION */
+.section{background:#fff;border:1px solid var(--border);border-radius:20px;padding:28px 30px 30px;margin-bottom:20px;box-shadow:var(--shadow-sm);transition:box-shadow .25s,border-color .25s;opacity:0;transform:translateY(16px);animation:cardIn .45s ease forwards}
+@keyframes cardIn{to{opacity:1;transform:translateY(0)}}
+.section:nth-child(1){animation-delay:.04s}.section:nth-child(2){animation-delay:.08s}.section:nth-child(3){animation-delay:.12s}.section:nth-child(4){animation-delay:.16s}.section:nth-child(5){animation-delay:.20s}.section:nth-child(6){animation-delay:.24s}.section:nth-child(7){animation-delay:.28s}.section:nth-child(8){animation-delay:.32s}.section:nth-child(9){animation-delay:.36s}
+.section:hover{box-shadow:var(--shadow-md);border-color:rgba(79,110,247,.25)}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.section-icon-wrap{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ic-blue{background:#eef1ff}.ic-orange{background:#fff5ee}.ic-green{background:#edfff5}.ic-yellow{background:#fffbee}.ic-sky{background:#eef9ff}.ic-pink{background:#fff0fb}.ic-purple{background:#f5eeff}.ic-teal{background:#eefbfb}.ic-red{background:#fff0f0}
+.section-title{font-size:16px;font-weight:700;color:var(--text);letter-spacing:-.2px}
+.section-sub{font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
+.section-num{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:3px 8px;letter-spacing:.5px;white-space:nowrap}
+
+/* GRID */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fg.c1{grid-template-columns:1fr}
+.fg.c3{grid-template-columns:1fr 1fr 1fr}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.s2{grid-column:span 2}
+@media(max-width:580px){.fg,.fg.c3{grid-template-columns:1fr}.field.s2{grid-column:span 1}.section{padding:20px 16px 22px}.wrapper{padding:24px 14px 80px}}
+
+/* LABEL */
+label.fl{font-size:13px;font-weight:600;color:var(--text-soft)}
+label.fl .req{color:var(--red);margin-left:2px}
+label.fl .hint{display:block;font-size:11px;font-weight:400;color:var(--muted);margin-top:2px;line-height:1.5}
+
+/* INPUTS */
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=time],textarea,select{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:9px;padding:11px 14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s,background .2s;appearance:none;-webkit-appearance:none}
+input:hover,textarea:hover,select:hover{border-color:#c5cff5;background:#f8f9ff}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3.5px rgba(79,110,247,.13)}
+input.error{border-color:var(--red)!important;background:var(--red-light)!important}
+input::placeholder,textarea::placeholder{color:var(--placeholder)}
+textarea{resize:vertical;min-height:86px;line-height:1.65}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%238a95b4' d='M5 6L0 0h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;cursor:pointer}
+select option{background:#fff;color:var(--text)}
+
+/* PILLS */
+.pill-group{display:flex;flex-wrap:wrap;gap:8px}
+.pill-label{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;background:var(--bg);border:1.5px solid var(--border);border-radius:100px;font-size:13px;font-weight:500;color:var(--text-soft);cursor:pointer;user-select:none;transition:all .18s}
+.pill-label:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
+.pill-label.checked{background:var(--accent-light);border-color:var(--accent);color:var(--accent);font-weight:600}
+.pill-label input{display:none}
+
+/* TOGGLES */
+.toggle-group{display:flex;gap:8px}
+.tog{flex:1;padding:10px 12px;background:var(--bg);border:1.5px solid var(--border);border-radius:9px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;color:var(--text-soft);cursor:pointer;text-align:center;transition:all .18s}
+.tog:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
+.tog.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(79,110,247,.28)}
+.tog.wa{background:var(--accent2);border-color:var(--accent2);color:#fff;box-shadow:0 2px 8px rgba(37,211,102,.28)}
+
+/* PHOTO NOTE */
+.photo-note{display:flex;align-items:flex-start;gap:16px;background:linear-gradient(135deg,#eef9ff 0%,#f0f4ff 100%);border:1.5px solid #c5e0f5;border-radius:14px;padding:20px}
+.pn-icon{font-size:28px;flex-shrink:0;margin-top:2px}
+.pn-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px}
+.pn-body{font-size:13px;color:var(--text-soft);line-height:1.65}
+.photo-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.photo-item{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #ddeaf8;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:500;color:var(--text-soft)}
+.photo-item span{font-size:16px}
+@media(max-width:480px){.photo-list{grid-template-columns:1fr}.photo-note{flex-direction:column;gap:10px}}
+.wa-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:var(--accent2);color:#fff;border:none;border-radius:8px;padding:9px 18px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:opacity .2s,transform .15s;box-shadow:0 3px 10px rgba(37,211,102,.3)}
+.wa-link:hover{opacity:.9;transform:translateY(-1px)}
+
+/* CHAR */
+.char-wrap{position:relative}
+.char-count{position:absolute;bottom:9px;right:12px;font-size:11px;color:var(--placeholder);pointer-events:none}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:20px 0}
+
+/* ERR */
+.err{font-size:11px;color:var(--red);font-weight:600;display:none;margin-top:2px}
+.err.show{display:block}
+
+/* SUBMIT CARD */
+.submit-card{background:linear-gradient(135deg,#4f6ef7 0%,#7c3aed 100%);border-radius:20px;padding:36px 32px;text-align:center;box-shadow:var(--shadow-lg);margin-top:8px;opacity:0;animation:cardIn .45s .4s ease forwards}
+.submit-card h3{font-size:20px;font-weight:800;color:#fff;margin-bottom:8px}
+.submit-card p{font-size:13px;color:rgba(255,255,255,.75);margin-bottom:24px;line-height:1.6}
+.submit-btn{display:inline-flex;align-items:center;gap:10px;padding:15px 42px;background:#25d366;border:none;border-radius:13px;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 6px 24px rgba(37,211,102,.4);transition:transform .18s,box-shadow .18s}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(37,211,102,.5)}
+.submit-btn:active{transform:translateY(0)}
+.submit-note{margin-top:14px;font-size:12px;color:rgba(255,255,255,.5)}
+
+/* SUCCESS */
+.success-overlay{display:none;position:fixed;inset:0;background:rgba(240,244,255,.96);backdrop-filter:blur(8px);z-index:200;align-items:center;justify-content:center;flex-direction:column;gap:16px;text-align:center;padding:40px 24px}
+.success-overlay.show{display:flex}
+.success-ring{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#25d366,#1da851);display:flex;align-items:center;justify-content:center;font-size:38px;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.4)}60%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+.success-title{font-size:26px;font-weight:800;color:var(--text)}
+.success-sub{font-size:14px;color:var(--text-soft);max-width:380px;line-height:1.65}
+.success-wa-note{background:var(--accent2-light);border:1.5px solid #b2f0ce;border-radius:12px;padding:14px 20px;max-width:400px;font-size:13px;color:#166534;font-weight:500;line-height:1.6}
+.success-back{padding:11px 28px;background:#fff;border:1.5px solid var(--border);border-radius:10px;color:var(--text-soft);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .2s,color .2s;margin-top:4px}
+.success-back:hover{border-color:var(--accent);color:var(--accent)}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-logo">📱</div>
+    <div class="header-badge">Website Development Form</div>
+    <h1>Apni Mobile Shop Ko<br><em>Online Le Jaayein</em></h1>
+    <p class="header-sub">Yeh form carefully fill karein — aapki website bilkul aapke hisaab se banegi. Sirf 5–8 minutes lagenge! 🚀</p>
+    <div class="progress-wrap">
+      <div class="progress-meta"><span>Form Completion</span><span id="pctText">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </div>
+
+  <form id="shopForm" novalidate>
+
+    <!-- 01 BASIC INFO -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon-wrap ic-blue">🏪</div>
+        <div><div class="section-title">Basic Information</div><div class="section-sub">Aapki shop ki basic details</div></div>
+        <div class="section-num">01 / 09</div>
+      </div>
+      <div class="fg">
+        <div class="field">
+          <label class="fl">Shop Name <span class="req">*</span></label>
+          <input type="text" name="shop_name" placeholder="e.g. Star Mobile Center" required>
+          <span class="err" id="err_shop_name">Shop name required hai ⚠️</span>
+        </div>
+        <div class="field">
+          <label class="fl">Owner Name <span class="req">*</span></label>
+          <input type="text" name="owner_name" placeholder="e.g. Rahul Gupta" required>
+          <span class="err" id="err_owner_name">Owner name required hai ⚠️</span>
+        </div>
+        <div class="field">
+          <label class="fl">WhatsApp Number <span class="req">*</span></label>
+          <input type="tel" name="whatsapp" placeholder="+91 98765 43210" required>
+          <span class="err" id="err_whatsapp">WhatsApp number required hai ⚠️</span>
+        </div>
+        <div class="field">
+          <label class="fl">Email ID <span class="hint">Optional — agar ho toh</span></label>
+          <input type="email" name="email" placeholder="yourshop@gmail.com">
+        </div>
+        <div class="field s2">
+          <label class="fl">Shop Address <span class="req">*</span><span class="hint">Poora address — Gali, Mohalla, City, PIN Code</span></label>
+          <input type="text" name="address" placeholder="e.g. Shop No. 12, Gandhi Chowk, Lucknow - 226001" required>
+          <span class="err" id="err_address">Address required hai ⚠️</span>
+        </div>
+        <div class="field s2">
+          <label class="fl">Google Maps Link <span class="hint">Google Maps → apni shop → Share → Link copy karein</span></label>
+          <input type="url" name="maps_link" placeholder="https://maps.google.com/...">
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 BUSINESS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon-wrap ic-orange">💼</div>
+        <div><div class="section-title">Business Details</div><div class="section-sub">Aapke business ke baare mein</div></div>
+        <div class="section-num">02 / 09</div>
+      </div>
+      <div class="fg">
+        <div class="field s2">
+          <label class="fl">Shop Kis Type Ki Hai? <span class="hint">Ek ya zyada select kar sakte hain</span></label>
+          <div class="pill-group">
+            <label class="pill-label"><input type="checkbox" name="shop_type" value="Mobile Selling"> 📱 Mobile Selling</label>
+            <label class="pill-label"><input type="checkbox" name="shop_type" value="Accessories"> 🎧 Accessories</label>
+            <label class="pill-label"><input type="checkbox" name="shop_type" value="Repair/Service"> 🔧 Repair / Service</label>
+            <label class="pill-label"><input type="checkbox" name="shop_type" value="Sab Kuch"> 🛍️ Sab Kuch (All)</label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="fl">Business Kitne Saal Purana Hai?</label>
+          <select name="business_age">
+            <option value="">— Select karein —</option>
+            <option>Naya (1 saal se kam)</option>
+            <option>1 – 2 saal</option>
+            <option>3 – 5 saal</option>
+            <option>6 – 10 saal</option>
+            <option>10+ saal</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="fl">Aapki Speciality / USP Kya Hai?</label>
+          <input type="text" name="speciality" placeholder="e.g. Sabse sasti repair, genuine parts only">
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 PRODUCTS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon-wrap ic-green">📦</div>
+        <div><div class="section-title">Products &amp; Services</div><div class="section-sub">Kya bechte ho, kya karte ho</div></div>
+        <div class="section-num">03 / 09</div>
+      </div>
+      <div class="fg">
+        <div class="field s2">
+          <label class="fl">Available Brands <span class="hint">Jo bhi milte hain — sab select karein</span></label>
+          <div class="pill-group">
+            <label class="pill-label"><input type="checkbox" name="brands" value="Apple"> 🍎 Apple</label>
+            <label class="pill-label"><input type="checkbox" name="brands" value="Samsung"> Samsung</label>
+            <label class="pill-label"><input type="checkbox" name="brands" value="Vivo"> Vivo</label>
+            <label class="pill-label"><input type="checkbox" name="brands" value="Oppo"> Oppo</label>
+            <label class="pill-label"><input type="checkbox" name="brands" value="OnePlus"> OnePlus</label>
+            <label class="pill-label"><input type="checkbox" name="brands" value="Realme"> Realme</label>
+            <label class="pill-label"><input type="checkbox" name="brands" value="Xiaomi/MI"> Xiaomi / MI</label>
+            <label class="pill-label"><input type="checkbox" name="brands" value="Motorola"> Motorola</label>
+            <label class="pill-label"><input type="checkbox" name="brands" value="Nokia"> Nokia</label>
+            <label class="pill-label"><input type="checkbox" name="brands" value="Itel/Tecno"> Itel / Tecno</label>
+            <label class="pill-label"><input type="checkbox" name="brands" value="Others"> + Others</label>
+          </div>
+        </div>
+        <div class="field s2">
+          <label class="fl">Main Products List <span class="hint">Earphones, covers, chargers — jo bhi ho likhein</span></label>
+          <div class="char-wrap">
+            <textarea name="products" id="productsTA" maxlength="500" placeholder="Example:&#10;• Mobile phones (all range)&#10;• Tempered glass &amp; back covers&#10;• TWS earbuds, wired earphones&#10;• Chargers, cables, power banks&#10;• Smart watches, selfie sticks"></textarea>
+            <span class="char-count" id="productCount">0/500</span>
+          </div>
+        </div>
+        <div class="field s2">
+          <label class="fl">Services Offered <span class="hint">Jo bhi repair / service karte ho</span></label>
+          <div class="pill-group">
+            <label class="pill-label"><input type="checkbox" name="services" value="Screen Replace"> 📱 Screen Replace</label>
+            <label class="pill-label"><input type="checkbox" name="services" value="Battery Replace"> 🔋 Battery Replace</label>
+            <label class="pill-label"><input type="checkbox" name="services" value="Software/Flashing"> 💻 Software/Flashing</label>
+            <label class="pill-label"><input type="checkbox" name="services" value="Water Damage"> 💧 Water Damage</label>
+            <label class="pill-label"><input type="checkbox" name="services" value="Motherboard Repair"> 🔧 Motherboard</label>
+            <label class="pill-label"><input type="checkbox" name="services" value="Data Recovery"> 📂 Data Recovery</label>
+            <label class="pill-label"><input type="checkbox" name="services" value="Back Glass"> 🪟 Back Glass</label>
+            <label class="pill-label"><input type="checkbox" name="services" value="Camera Repair"> 📷 Camera Repair</label>
+          </div>
+        </div>
+        <div class="field s2">
+          <label class="fl">Special Offer / Discount (agar ho toh)</label>
+          <input type="text" name="offer" placeholder="e.g. Screen replace pe 10% off | Phone ke saath free tempered glass">
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 PHOTOS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon-wrap ic-yellow">📸</div>
+        <div><div class="section-title">Photos &amp; Images</div><div class="section-sub">WhatsApp pe directly bhejein</div></div>
+        <div class="section-num">04 / 09</div>
+      </div>
+      <div class="photo-note">
+        <div class="pn-icon">📲</div>
+        <div>
+          <div class="pn-title">Photos Form Submit Hone Ke Baad WhatsApp Karein</div>
+          <div class="pn-body">Form submit hone ke baad, <strong>apni shop ki photos neeche diye number pe WhatsApp karein.</strong> Better quality photos = better website! 😊</div>
+          <div class="photo-list">
+            <div class="photo-item"><span>🏪</span> Shop bahar se</div>
+            <div class="photo-item"><span>🛒</span> Shop andar se</div>
+            <div class="photo-item"><span>📦</span> Products / display</div>
+            <div class="photo-item"><span>👤</span> Owner photo (optional)</div>
+          </div>
+          <a class="wa-link" href="https://wa.me/917992203671" target="_blank">
+            📲 Photos Bhejein → +91 79922 03671
+          </a>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="field">
+        <label class="fl">Koi Photo Related Note / Special Instructions?</label>
+        <input type="text" name="photo_notes" placeholder="e.g. Logo digital form mein hai, ya sirf 3 photos hain abhi">
+      </div>
+    </div>
+
+    <!-- 05 FEATURES -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon-wrap ic-sky">⚙️</div>
+        <div><div class="section-title">Website Features</div><div class="section-sub">Kya-kya chahiye aapki website mein?</div></div>
+        <div class="section-num">05 / 09</div>
+      </div>
+      <div class="fg">
+        <div class="field">
+          <label class="fl">WhatsApp Chat Button</label>
+          <div class="toggle-group">
+            <button type="button" class="tog" data-g="whatsapp_btn" data-v="Yes">✅ Chahiye</button>
+            <button type="button" class="tog" data-g="whatsapp_btn" data-v="No">❌ Nahi</button>
+          </div>
+          <input type="hidden" name="whatsapp_btn" id="whatsapp_btn">
+        </div>
+        <div class="field">
+          <label class="fl">Online Enquiry / Order Form</label>
+          <div class="toggle-group">
+            <button type="button" class="tog" data-g="enquiry_form" data-v="Yes">✅ Chahiye</button>
+            <button type="button" class="tog" data-g="enquiry_form" data-v="No">❌ Nahi</button>
+          </div>
+          <input type="hidden" name="enquiry_form" id="enquiry_form">
+        </div>
+        <div class="field">
+          <label class="fl">Price List Website Pe Dikhani Hai?</label>
+          <div class="toggle-group">
+            <button type="button" class="tog" data-g="price_list" data-v="Yes">✅ Haan</button>
+            <button type="button" class="tog" data-g="price_list" data-v="No">❌ Nahi</button>
+          </div>
+          <input type="hidden" name="price_list" id="price_list">
+        </div>
+        <div class="field">
+          <label class="fl">Home Delivery Available Hai?</label>
+          <div class="toggle-group">
+            <button type="button" class="tog" data-g="home_delivery" data-v="Yes">✅ Haan</button>
+            <button type="button" class="tog" data-g="home_delivery" data-v="No">❌ Nahi</button>
+          </div>
+          <input type="hidden" name="home_delivery" id="home_delivery">
+        </div>
+      </div>
+    </div>
+
+    <!-- 06 SOCIAL -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon-wrap ic-pink">🔗</div>
+        <div><div class="section-title">Social Media Links</div><div class="section-sub">Jo ho woh dein — baaki skip</div></div>
+        <div class="section-num">06 / 09</div>
+      </div>
+      <div class="fg">
+        <div class="field">
+          <label class="fl">📘 Facebook Page</label>
+          <input type="url" name="facebook" placeholder="https://facebook.com/yourpage">
+        </div>
+        <div class="field">
+          <label class="fl">📸 Instagram Profile</label>
+          <input type="url" name="instagram" placeholder="https://instagram.com/yourhandle">
+        </div>
+        <div class="field s2">
+          <label class="fl">🟢 Google Business Profile</label>
+          <input type="url" name="google_biz" placeholder="https://g.page/yourshop">
+        </div>
+      </div>
+    </div>
+
+    <!-- 07 TIMINGS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon-wrap ic-teal">🕐</div>
+        <div><div class="section-title">Timing &amp; Tagline</div><div class="section-sub">Shop hours aur ek catchy line</div></div>
+        <div class="section-num">07 / 09</div>
+      </div>
+      <div class="fg c3">
+        <div class="field">
+          <label class="fl">Opening Time <span class="req">*</span></label>
+          <input type="time" name="open_time" required>
+        </div>
+        <div class="field">
+          <label class="fl">Closing Time <span class="req">*</span></label>
+          <input type="time" name="close_time" required>
+        </div>
+        <div class="field">
+          <label class="fl">Weekly Off Day</label>
+          <select name="weekly_off">
+            <option value="">— Select —</option>
+            <option>No weekly off</option>
+            <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+            <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:16px">
+        <div class="field">
+          <label class="fl">Special Tagline / Message <span class="hint">Website ke hero banner pe dikhegi — jitni catchy utni achhi!</span></label>
+          <input type="text" name="tagline" placeholder='e.g. "Lucknow ka sabse trusted mobile store — Best Price Guaranteed!"'>
+        </div>
+      </div>
+    </div>
+
+    <!-- 08 REFERENCE -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon-wrap ic-purple">🔍</div>
+        <div><div class="section-title">Reference Website</div><div class="section-sub">Optional — inspiration ke liye</div></div>
+        <div class="section-num">08 / 09</div>
+      </div>
+      <div class="fg c1">
+        <div class="field">
+          <label class="fl">Kisi Aur Shop Ki Website Jo Pasand Ho <span class="hint">Sirf style reference — aapki website alag aur better banegi 😄</span></label>
+          <input type="url" name="reference_site" placeholder="https://example.com">
+        </div>
+        <div class="field">
+          <label class="fl">Usmein Kya Pasand Aaya?</label>
+          <textarea name="reference_note" placeholder="e.g. Unka color scheme achha laga, ya gallery style pasand aayi..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 09 LANGUAGE -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon-wrap ic-red">🌐</div>
+        <div><div class="section-title">Language Preference</div><div class="section-sub">Website kis language mein banani hai?</div></div>
+        <div class="section-num">09 / 09</div>
+      </div>
+      <div class="field">
+        <label class="fl">Website Language <span class="req">*</span></label>
+        <div class="toggle-group" style="max-width:380px">
+          <button type="button" class="tog" data-g="language" data-v="Hindi">🇮🇳 Hindi</button>
+          <button type="button" class="tog" data-g="language" data-v="English">🇬🇧 English</button>
+          <button type="button" class="tog" data-g="language" data-v="Hindi + English">🌐 Dono</button>
+        </div>
+        <input type="hidden" name="language" id="language">
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-card">
+      <h3>🚀 Sab Ready Hai? Submit Karein!</h3>
+      <p>Submit dabate hi saari details ek WhatsApp message mein ready ho jaayegi.<br>
+         Bas <strong style="color:#fff">Send</strong> dabana hoga — kaam ho jaayega! ✅</p>
+      <button type="submit" class="submit-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.555 4.119 1.524 5.849L0 24l6.336-1.502A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.372l-.36-.213-3.727.882.936-3.617-.235-.374A9.818 9.818 0 0112 2.182c5.423 0 9.818 4.395 9.818 9.818 0 5.424-4.395 9.818-9.818 9.818z"/></svg>
+        WhatsApp Pe Submit Karein
+      </button>
+      <div class="submit-note">⚡ Data directly aayega → +91 79922 03671</div>
+    </div>
+
+  </form>
+</div>
+
+<!-- SUCCESS -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-ring">✅</div>
+  <h2 class="success-title">Form Submit Ho Gaya!</h2>
+  <p class="success-sub">WhatsApp open ho gaya hoga — <strong>Send button dabao</strong> aur message bhej do. Hum <strong>24 ghante</strong> mein contact karenge! 🙏</p>
+  <div class="success-wa-note">
+    📸 <strong>Photos mat bhoolein!</strong><br>
+    Shop ki photos (andar + bahar), products aur logo ko is number pe WhatsApp karein:<br>
+    <strong>+91 79922 03671</strong>
+  </div>
+  <button class="success-back" onclick="resetForm()">← Wapas Jaao</button>
+</div>
+
+<script>
+// Pills
+document.querySelectorAll('.pill-label').forEach(l=>{
+  l.addEventListener('click',()=>{
+    setTimeout(()=>l.classList.toggle('checked',l.querySelector('input').checked),0);
+    setTimeout(updateProgress,60);
+  });
+});
+
+// Toggles
+document.querySelectorAll('.tog').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const g=btn.dataset.g;
+    document.querySelectorAll(`[data-g="${g}"]`).forEach(b=>b.classList.remove('on','wa'));
+    if(btn.dataset.v==='Yes'||btn.dataset.v==='Haan') btn.classList.add('wa');
+    else btn.classList.add('on');
+    document.getElementById(g).value=btn.dataset.v;
+    updateProgress();
+  });
+});
+
+// Char counter
+const ta=document.getElementById('productsTA'),tc=document.getElementById('productCount');
+ta.addEventListener('input',()=>tc.textContent=`${ta.value.length}/500`);
+
+// Progress
+function updateProgress(){
+  const ri=[...document.querySelectorAll('[required]')];
+  const ti=['whatsapp_btn','enquiry_form','price_list','home_delivery','language'];
+  let f=0,t=ri.length+ti.length;
+  ri.forEach(el=>{if(el.value.trim())f++;});
+  ti.forEach(id=>{if(document.getElementById(id)?.value)f++;});
+  const p=Math.min(100,Math.round(f/t*100));
+  document.getElementById('progressFill').style.width=p+'%';
+  document.getElementById('pctText').textContent=p+'%';
+}
+document.querySelectorAll('input,textarea,select').forEach(el=>{
+  el.addEventListener('input',updateProgress);
+  el.addEventListener('change',updateProgress);
+});
+
+// Submit
+document.getElementById('shopForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  let valid=true,first=null;
+  document.querySelectorAll('[required]').forEach(el=>{
+    const err=document.getElementById('err_'+el.name);
+    if(!el.value.trim()){
+      el.classList.add('error');
+      if(err)err.classList.add('show');
+      if(!first)first=el;
+      valid=false;
+    } else {
+      el.classList.remove('error');
+      if(err)err.classList.remove('show');
+    }
+  });
+  if(!valid){first.scrollIntoView({behavior:'smooth',block:'center'});return;}
+
+  const f=document.getElementById('shopForm');
+  const g=n=>(f.querySelector(`[name="${n}"]`)?.value||'').trim()||'—';
+  const pills=s=>[...document.querySelectorAll(s+':checked')].map(i=>i.value).join(', ')||'—';
+
+  const msg=[
+    '🛍️ *NAYA WEBSITE ORDER*',
+    '━━━━━━━━━━━━━━━━━━━',
+    '',
+    '🏪 *1. BASIC INFO*',
+    `📌 Shop: ${g('shop_name')}`,
+    `👤 Owner: ${g('owner_name')}`,
+    `📞 WhatsApp: ${g('whatsapp')}`,
+    `📧 Email: ${g('email')}`,
+    `📍 Address: ${g('address')}`,
+    `🗺️ Maps: ${g('maps_link')}`,
+    '',
+    '💼 *2. BUSINESS*',
+    `🏷️ Type: ${pills('[name="shop_type"]')}`,
+    `📅 Age: ${g('business_age')}`,
+    `⭐ USP: ${g('speciality')}`,
+    '',
+    '📦 *3. PRODUCTS & SERVICES*',
+    `📱 Brands: ${pills('[name="brands"]')}`,
+    `🛒 Products: ${g('products')}`,
+    `🔧 Services: ${pills('[name="services"]')}`,
+    `🎁 Offer: ${g('offer')}`,
+    '',
+    '⚙️ *4. WEBSITE FEATURES*',
+    `💬 WhatsApp Button: ${g('whatsapp_btn')}`,
+    `📋 Enquiry Form: ${g('enquiry_form')}`,
+    `💰 Price List: ${g('price_list')}`,
+    `🚚 Home Delivery: ${g('home_delivery')}`,
+    '',
+    '🔗 *5. SOCIAL MEDIA*',
+    `📘 Facebook: ${g('facebook')}`,
+    `📸 Instagram: ${g('instagram')}`,
+    `🟢 Google Biz: ${g('google_biz')}`,
+    '',
+    '🕐 *6. TIMINGS*',
+    `⏰ Open: ${g('open_time')} → Close: ${g('close_time')}`,
+    `📅 Weekly Off: ${g('weekly_off')}`,
+    `✨ Tagline: ${g('tagline')}`,
+    '',
+    '📸 *7. PHOTO NOTES*',
+    `📝 ${g('photo_notes')}`,
+    '',
+    '🌐 *8. LANGUAGE*',
+    `✅ Preference: ${g('language')}`,
+    '',
+    '🔍 *9. REFERENCE*',
+    `🌐 Site: ${g('reference_site')}`,
+    `💬 Note: ${g('reference_note')}`,
+    '',
+    '━━━━━━━━━━━━━━━━━━━',
+    '📩 *Sent via Mobile Shop Website Form*',
+    '📸 Photos WhatsApp pe alag se aayenge',
+  ].join('\n');
+
+  window.open(`https://wa.me/917992203671?text=${encodeURIComponent(msg)}`,'_blank');
+  document.getElementById('successOverlay').classList.add('show');
+  document.documentElement.style.overflow='hidden';
+});
+
+function resetForm(){
+  document.getElementById('shopForm').reset();
+  document.querySelectorAll('.pill-label').forEach(l=>l.classList.remove('checked'));
+  document.querySelectorAll('.tog').forEach(b=>b.classList.remove('on','wa'));
+  document.querySelectorAll('.err').forEach(e=>e.classList.remove('show'));
+  document.querySelectorAll('input').forEach(i=>i.classList.remove('error'));
+  document.getElementById('progressFill').style.width='0%';
+  document.getElementById('pctText').textContent='0%';
+  document.getElementById('productCount').textContent='0/500';
+  document.getElementById('successOverlay').classList.remove('show');
+  document.documentElement.style.overflow='';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
